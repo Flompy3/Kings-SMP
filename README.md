@@ -2,7 +2,7 @@
 
 A Paper plugin with six mythic weapons. Only one of each can exist on the server, and the only way to get one is to start a ritual and survive it.
 
-Download it on Modrinth: https://modrinth.com/plugin/kings-smp-ssn3
+Download it on Modrinth: https://modrinth.com/plugin/kings-smp-flompy
 
 ## How it works
 
