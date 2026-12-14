@@ -24,7 +24,7 @@ Download it on Modrinth: https://modrinth.com/plugin/kings-smp-flompy
 
 ## Requirements
 
-- Paper 26.3 (built against `paper-api 26.3.build.146-beta`)
+- Paper 26.3 (built against `paper-api 26.3.build.146-beta`, tested on Paper 26.3)
 - Java 21
 - The resource pack in `resourcepack/`, sent to players through `server.properties`
 
@@ -34,7 +34,7 @@ Download it on Modrinth: https://modrinth.com/plugin/kings-smp-flompy
 mvn clean package
 ```
 
-The jar ends up in `target/KingsSSN3-1.0.0.jar`.
+The jar ends up in `target/KingsSSN3-1.0.1.jar`.
 
 To build the resource pack, zip the contents of `resourcepack/` so that `pack.mcmeta` sits at the top of the zip.
 
