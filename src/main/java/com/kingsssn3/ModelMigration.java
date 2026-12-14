@@ -20,6 +20,13 @@ public final class ModelMigration implements Listener {
         this.plugin = plugin;
     }
 
+    public static NamespacedKey model(String name) {
+        if (name == null || name.isBlank()) return null;
+        NamespacedKey key = NamespacedKey.fromString(name.trim());
+        if (key == null) return null;
+        return OLD.equals(key.getNamespace()) ? new NamespacedKey(NEW, key.getKey()) : key;
+    }
+
     public void start() {
         Bukkit.getScheduler().runTaskTimer(plugin, () -> {
             for (Player p : Bukkit.getOnlinePlayers()) fix(p.getInventory());

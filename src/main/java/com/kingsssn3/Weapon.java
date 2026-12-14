@@ -77,7 +77,7 @@ public record Weapon(String id, String name, Material material, Ability ability,
         meta.setDisplayName(color(name));
         meta.setUnbreakable(true);
         meta.addItemFlags(ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ENCHANTS);
-        NamespacedKey model = itemModel == null || itemModel.isBlank() ? null : NamespacedKey.fromString(itemModel);
+        NamespacedKey model = ModelMigration.model(itemModel);
         if (model != null) meta.setItemModel(model);
         if (attackDamage != null) {
             meta.addAttributeModifier(Attribute.ATTACK_DAMAGE, new AttributeModifier(plugin.key("attack_damage"),

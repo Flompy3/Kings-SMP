@@ -64,8 +64,7 @@ public final class Hearts implements Listener, CommandExecutor, TabCompleter {
         List<String> lore = cfg.isList("hearts.lore") && !cfg.getStringList("hearts.lore").isEmpty()
                 ? cfg.getStringList("hearts.lore") : DEFAULT_LORE;
         meta.setLore(lore.stream().map(Weapon::color).toList());
-        String model = cfg.getString("hearts.item-model", "");
-        NamespacedKey mk = model.isBlank() ? null : NamespacedKey.fromString(model);
+        NamespacedKey mk = ModelMigration.model(cfg.getString("hearts.item-model", ""));
         if (mk != null) meta.setItemModel(mk);
         meta.getPersistentDataContainer().set(key(), PersistentDataType.BYTE, (byte) 1);
         item.setItemMeta(meta);

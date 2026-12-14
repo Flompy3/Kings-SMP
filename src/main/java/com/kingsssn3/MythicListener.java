@@ -454,7 +454,7 @@ public final class MythicListener implements Listener {
         double viewRange = cfg.getDouble("abilities.vines.view-distance", 96);
         ItemStack vineItem = new ItemStack(Material.PAPER);
         ItemMeta vineMeta = vineItem.getItemMeta();
-        NamespacedKey beamModel = NamespacedKey.fromString(cfg.getString("abilities.vines.beam-model", "kingsssn3:vine_beam"));
+        NamespacedKey beamModel = ModelMigration.model(cfg.getString("abilities.vines.beam-model", "kingsssn3:vine_beam"));
         if (beamModel != null) vineMeta.setItemModel(beamModel);
         vineItem.setItemMeta(vineMeta);
         Map<java.util.UUID, ItemDisplay[]> beams = new HashMap<>();
