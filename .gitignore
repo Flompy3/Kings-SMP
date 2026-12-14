@@ -1,0 +1,9 @@
+target/
+*.jar
+*.zip
+*.class
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

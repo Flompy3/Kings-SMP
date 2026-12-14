@@ -1,0 +1,437 @@
+config-version: 13
+
+ritual:
+  duration-minutes: 30
+  reveal-every-seconds: 60
+  max-distance-from-spawn: 2000
+  menu-on-crafting-table: true
+
+heart-ritual:
+  name: "&c{amount} Heart(s)"
+  minutes: 15
+
+jumbo-rocket:
+  craftable: true
+  recipe-book: true
+  max-charges: 1
+  refuel-seconds: 15
+  flight-duration: 3
+
+lore:
+  show-keybinds: true
+
+bucket-of-malk:
+  craftable: true
+  recipe-book: true
+
+void-loss:
+  reopen-ritual: true
+
+power:
+  max: 3
+  damage-dealt-per-power: 20
+  damage-taken-per-power: 20
+  per-mob-kill: 0.25
+  cooldown-ticks: 20
+  xp-bar: true
+
+abilities:
+  surge:
+    lift: 1.1
+    radius: 4
+    stun-ticks: 40
+  blitz:
+    max-stacks: 5
+    window-ticks: 100
+    bounce: 0.5
+    per-stack: 0.12
+    forward: 0.15
+  chain-lightning:
+    cost: 1
+    jumps: 4
+    radius: 6
+    damage: 6
+  throw:
+    damage: 12
+    poison-ticks: 100
+  agility:
+    lunge-level: 3
+  vines:
+    cost: 2
+    range: 100
+    aim-width: 0.5
+    beam-model: "kingsssn3:vine_beam"
+    view-distance: 96
+    width: 0.4
+    drag-speed: 2.0
+    stop-distance: 2.0
+    max-drag-ticks: 60
+  sensor:
+    radius: 32
+    glow-ticks: 200
+  sonic-boom:
+    cost: 2
+    radius: 8
+    damage: 7
+  spitfire:
+    damage: 6
+    fire-ticks: 100
+    range: 30
+  locator:
+    force-gamerule: true
+    hide-for-others: true
+  sword-throw:
+    cost: 2
+    damage: 7
+    range: 30
+    speed: 1.5
+  hammer-toss:
+    range: 15
+    speed: 1.5
+    hover-ticks: 10
+    pull-speed: 4
+    damage: 6
+  afloat:
+    ticks: 60
+  peekaboo:
+    cost: 3
+    range: 128
+    height: 4
+  bloodthirsty:
+    window-ticks: 200
+    hearts-per-hit: 1
+    max-hearts: 3
+    steal-ticks: 1200
+  venom:
+    chance: 0.25
+    ticks: 100
+  sculk-bloom:
+    enabled: true
+    weapons: [warden_battle_axe]
+    radius: 4
+    sensor-chance: 0.5
+    shrieker-chance: 0.25
+    shrieker-can-summon: true
+  darkness-immunity:
+    enabled: true
+
+enchants:
+  photosynthesis:
+    repair: 3
+  trishot:
+    spread-degrees: 10
+  gravity:
+    strength-per-level: 0.4
+  tnt-shot:
+    power: 2.0
+    speed: 0.6
+  loot:
+    enabled: true
+    chests:
+      gravity:
+        chance: 0.05
+        level: 1
+        tables: [chests/end_city_treasure, chests/ancient_city]
+      tnt_shot:
+        chance: 0.05
+        level: 1
+        tables: [chests/desert_pyramid, chests/bastion_treasure]
+      trishot:
+        chance: 0.05
+        level: 1
+        tables: [chests/pillager_outpost, chests/trial_chambers/corridor]
+      photosynthesis:
+        chance: 0.05
+        level: 1
+        tables: [chests/jungle_temple, chests/woodland_mansion]
+    vault: {}
+    ominous-vault:
+      photosynthesis: 0.005
+
+heads:
+  enabled: true
+  give-to-killer: false
+  name: "&f{victim}'s Head"
+  lore: "&6Killed by &e{killer}"
+
+worldguard:
+  enabled: true
+
+ritual-book:
+  enabled: true
+  item: ENCHANTED_BOOK
+  show-distance: 8
+
+tokens:
+  selector:
+    name: "&e&lSelector"
+    lore: "&7Right-Click to select a mythical!"
+    texture: "12919c67317c7678438ff520c98dde0e3b4d68769c8938a5a3de2968edfc7314"
+  randomizer:
+    name: "&e&lRandomizer"
+    lore: "&7Right-click to get a random mythic weapon"
+    texture: "8eea7fbfe4d7eddcf07119f92233d33a74094af3cd93b8dbf216d89a456f9a3d"
+
+upgrades:
+  overkill-damage: 100
+
+hearts:
+  material: POPPED_CHORUS_FRUIT
+  item-model: "kingsssn3:heart"
+  name: "&cHeart"
+  lore:
+    - "&fA valued reward"
+    - ""
+    - "&cVital Boost"
+    - "&fGrants &c1&f permanent heart on use. Consumable"
+  max-extra: 10
+
+weapons:
+  warden_battle_axe:
+    name: "&3Warden &aBattleaxe"
+    material: NETHERITE_AXE
+    item-model: "kingsssn3:warden_battle_axe"
+    dimension: NORMAL
+    ability: SENSOR
+    power-cost: 1
+    attack-damage: 10
+    attack-speed: 1.2
+    color: "&3"
+    lore:
+      - "&7See no Evil"
+    upgrades:
+      1:
+        unlock: WARDEN_WHISPERER
+        goals:
+          - warden-death
+      2:
+        unlock: SONIC_BOOM
+        unique-kills: 3
+        goals:
+          - silence-trim
+          - warden-kill
+    ingredients:
+      - ENCHANTED_GOLDEN_APPLE:5
+      - MUSIC_DISC_5:1
+      - RECOVERY_COMPASS:1
+      - DIAMOND_AXE:1
+      - DIAMOND_BLOCK:16
+  shockwave:
+    name: "&eShockwave"
+    material: MACE
+    item-model: "kingsssn3:shockwave"
+    dimension: NORMAL
+    ability: SURGE
+    power-cost: 1
+    color: "&e"
+    lore:
+      - "&7What goes up must come down"
+    upgrades:
+      1:
+        unlock: BLITZ
+        unique-kills: 1
+        overkill: true
+      2:
+        unlock: CHAIN_LIGHTNING
+        unique-kills: 3
+        fall-kill: 100
+    ingredients:
+      - BOLT_ARMOR_TRIM_SMITHING_TEMPLATE:1
+      - FLOW_ARMOR_TRIM_SMITHING_TEMPLATE:1
+      - GOLD_BLOCK:16
+      - IRON_BLOCK:16
+      - HEAVY_CORE:1
+      - BREEZE_ROD:64
+  primal_spear:
+    name: "&aPrimal Spear"
+    material: NETHERITE_SPEAR
+    vanilla-use: true
+    item-model: "kingsssn3:primal_spear"
+    dimension: NORMAL
+    ability: THROW
+    power-cost: 1
+    color: "&a"
+    lore:
+      - "&7Powerful Plants"
+    upgrades:
+      1:
+        unlock: AGILITY
+        unique-kills: 1
+      2:
+        unlock: VINES
+        unique-kills: 3
+        goals:
+          - mob-kabob
+    ingredients:
+      - TOTEM_OF_UNDYING:1
+      - DIAMOND_SPEAR:1
+      - WILD_ARMOR_TRIM_SMITHING_TEMPLATE:1
+      - SNIFFER_EGG:1
+      - EMERALD_BLOCK:32
+  afterburner:
+    name: "&cAfterburner"
+    material: NETHERITE_SWORD
+    item-model: "kingsssn3:afterburner"
+    dimension: NETHER
+    ability: SPITFIRE
+    power-cost: 1
+    color: "&c"
+    lore:
+      - "&7The infernal flame burns within"
+    upgrades:
+      1:
+        unlock: LOCATOR
+        unique-kills: 1
+        goals:
+          - hot-tourist-destination
+      2:
+        unlock: SWORD_THROW
+        unique-kills: 3
+        mob-kills:
+          - PIGLIN
+          - ZOMBIFIED_PIGLIN
+          - HOGLIN
+          - MAGMA_CUBE
+          - GHAST
+          - STRIDER
+    ingredients:
+      - NETHERITE_SWORD:1
+      - NETHER_STAR:1
+      - MAGMA_CREAM:64
+      - BLAZE_ROD:64
+      - SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE:1
+      - RIB_ARMOR_TRIM_SMITHING_TEMPLATE:1
+
+  life_stealer:
+    dimension: NORMAL
+    ritual-minutes: 60
+    name: "&#D84753Lifestealer"
+    material: NETHERITE_SWORD
+    item-model: "kingsssn3:life_stealer"
+    ability: BLOODTHIRSTY
+    power-cost: 3
+    color: "&#C42228"
+    extras:
+      - VENOM
+    lifesteal: 0.15
+    hearts: 3
+    lore:
+      - "&7Continue the cycle"
+      - ""
+      - "&7Lifesteal"
+    ingredients:
+      - MUSIC_DISC_CHIRP:1
+      - ENCHANTED_GOLDEN_APPLE:8
+      - CONDUIT:1
+      - PLAYER_HEAD:5
+      - NETHERITE_SWORD:1
+  void_hammer:
+    name: "&dVoid Hammer"
+    material: MACE
+    item-model: "kingsssn3:void_hammer"
+    dimension: THE_END
+    ability: HAMMER_TOSS
+    power-cost: 1
+    color: "&d"
+    lore:
+      - "&7Blink"
+    upgrades:
+      1:
+        unlock: AFLOAT
+        unique-kills: 1
+      2:
+        unlock: PEEKABOO
+        unique-kills: 3
+    ingredients:
+      - ELYTRA:1
+      - DRAGON_EGG:1
+      - ENDER_PEARL:16
+      - HEAVY_CORE:1
+      - DRAGON_HEAD:1
+
+rituals:
+  bucket_of_infinite_greed_1:
+    name: "&#E996F8Bucket of Infinite Greed"
+    result: BUCKET_OF_INFINITE_GREED
+    dimension: NETHER
+    ingredients:
+      - BUCKET_OF_MALK:1
+      - NETHERITE_UPGRADE_SMITHING_TEMPLATE:1
+      - NETHERITE_INGOT:1
+  bucket_of_infinite_greed_2:
+    name: "&#E996F8Bucket of Infinite Greed"
+    result: BUCKET_OF_INFINITE_GREED
+    dimension: NETHER
+    ingredients:
+      - BUCKET_OF_MALK:1
+      - NETHERITE_UPGRADE_SMITHING_TEMPLATE:1
+      - NETHERITE_INGOT:1
+  bucket_of_infinite_greed_3:
+    name: "&#E996F8Bucket of Infinite Greed"
+    result: BUCKET_OF_INFINITE_GREED
+    dimension: NORMAL
+    ingredients:
+      - BUCKET_OF_MALK:1
+      - NETHERITE_UPGRADE_SMITHING_TEMPLATE:1
+      - ENCHANTED_GOLDEN_APPLE:2
+  bucket_of_infinite_greed_4:
+    name: "&#E996F8Bucket of Infinite Greed"
+    result: BUCKET_OF_INFINITE_GREED
+    dimension: NORMAL
+    ingredients:
+      - BUCKET_OF_MALK:1
+      - NETHERITE_UPGRADE_SMITHING_TEMPLATE:1
+      - ENCHANTED_GOLDEN_APPLE:2
+  blue_shulker_box:
+    name: "&9Blue Shulker Box"
+    result: BLUE_SHULKER_BOX
+    contents: [EXPERIENCE_BOTTLE:256, ENDER_PEARL:32, WIND_CHARGE:64]
+    dimension: NORMAL
+    ingredients: [LAPIS_BLOCK:64, ANY_SHERD:1, HEAVY_CORE:1]
+  red_shulker_box:
+    name: "&cRed Shulker Box"
+    result: RED_SHULKER_BOX
+    contents: ["SPLASH_POTION:12:strong_healing", "POTION:4:strong_regeneration", GOLDEN_APPLE:32, TOTEM_OF_UNDYING:1]
+    dimension: NORMAL
+    ingredients: [REDSTONE_BLOCK:64, ANY_SHERD:1, HEART_OF_THE_SEA:1]
+  purple_shulker_box:
+    name: "&5Purple Shulker Box"
+    result: PURPLE_SHULKER_BOX
+    contents: [GOLDEN_APPLE:320, COBWEB:384, EXPERIENCE_BOTTLE:576]
+    dimension: NORMAL
+    ingredients: [ENCHANTED_GOLDEN_APPLE:5, AMETHYST_BLOCK:64, ANY_SHERD:1]
+  black_shulker_box:
+    name: "&8Black Shulker Box"
+    result: BLACK_SHULKER_BOX
+    contents:
+      - "NETHERITE_HELMET:1:protection=4+respiration=3+aqua_affinity=1+unbreaking=3+mending=1"
+      - "NETHERITE_CHESTPLATE:1:protection=4+unbreaking=3+mending=1"
+      - "NETHERITE_LEGGINGS:1:protection=4+swift_sneak=3+unbreaking=3+mending=1"
+      - "NETHERITE_BOOTS:1:protection=4+feather_falling=4+depth_strider=3+soul_speed=3+unbreaking=3+mending=1"
+      - "SHIELD:1:unbreaking=3+mending=1"
+      - "NETHERITE_SWORD:1:sharpness=5+sweeping_edge=3+fire_aspect=2+knockback=2+looting=3+unbreaking=3+mending=1"
+      - "NETHERITE_AXE:1:sharpness=5+efficiency=5+unbreaking=3+mending=1"
+      - "NETHERITE_PICKAXE:1:silk_touch=1+efficiency=5+unbreaking=3+mending=1"
+    dimension: NORMAL
+    ingredients: [OMINOUS_BOTTLE:5, COAL_BLOCK:64, ANY_SHERD:1]
+  green_shulker_box:
+    name: "&2Green Shulker Box"
+    result: GREEN_SHULKER_BOX
+    contents: [TOTEM_OF_UNDYING:3, EXPERIENCE_BOTTLE:64, GOLDEN_CARROT:64, ENDER_PEARL:16]
+    dimension: NORMAL
+    ingredients: [GOAT_HORN:1, EMERALD_BLOCK:64, ANY_SHERD:1]
+  orange_shulker_box:
+    name: "&6Orange Shulker Box"
+    result: ORANGE_SHULKER_BOX
+    contents: ["SPLASH_POTION:8:strength/2/480", "SPLASH_POTION:8:speed/1/480"]
+    dimension: NETHER
+    ingredients: [ANY_SHERD:1, HEAVY_CORE:1, MAGMA_BLOCK:64]
+  gray_shulker_box:
+    name: "&7Gray Shulker Box"
+    result: GRAY_SHULKER_BOX
+    contents: [GOLDEN_APPLE:64, NETHERITE_INGOT:4]
+    dimension: NORMAL
+    ingredients: [PHANTOM_MEMBRANE:1, ANCIENT_DEBRIS:6, ANY_SHERD:1]
+
+messages:
+  prefix: "&8[&5Ritual&8] &r"

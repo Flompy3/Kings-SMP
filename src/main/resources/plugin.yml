@@ -1,0 +1,29 @@
+name: KingsSSN3
+version: '${project.version}'
+main: com.kingsssn3.KingsSSN3
+api-version: '1.21'
+description: Kings and Queens SMP mythic weapons, rituals and custom items.
+softdepend: [WorldGuard]
+
+commands:
+  kings:
+    description: Kings and Queens SMP menu, rituals and recipes.
+    usage: /kings <menu|rituals|start|list|trust|untrust|trusted|release|unrelease|cancel|reset|give|power|tier|reload|begin|reveal|admin|check>
+    permission: kingsssn3.use
+  withdraw:
+    description: Turn permanent hearts back into Heart items.
+    usage: /withdraw [amount] or /hearts withdraw [amount]
+    aliases: [hearts]
+    permission: kingsssn3.use
+  giveselector:
+    description: Give a player a Selector.
+    usage: /giveselector <player>
+    permission: kingsssn3.admin
+
+permissions:
+  kingsssn3.use:
+    description: Open the menu, start rituals and list weapons
+    default: true
+  kingsssn3.admin:
+    description: Release recipes, cancel/reset rituals, give weapons, reload config, take items from the menu
+    default: op

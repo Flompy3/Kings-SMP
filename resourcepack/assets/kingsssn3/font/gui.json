@@ -1,0 +1,270 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "\uf801": -1,
+        "\uf821": 1,
+        "\uf802": -2,
+        "\uf822": 2,
+        "\uf803": -4,
+        "\uf823": 4,
+        "\uf804": -8,
+        "\uf824": 8,
+        "\uf805": -16,
+        "\uf825": 16,
+        "\uf806": -32,
+        "\uf826": 32,
+        "\uf807": -64,
+        "\uf827": 64,
+        "\uf808": -128,
+        "\uf828": 128,
+        "\uf809": -256,
+        "\uf829": 256
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_panel.png",
+      "height": 125,
+      "ascent": 13,
+      "chars": [
+        "\ue300"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_row0.png",
+      "height": 36,
+      "ascent": -4,
+      "chars": [
+        "\ue301"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_row0_sel.png",
+      "height": 36,
+      "ascent": -4,
+      "chars": [
+        "\ue302"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_dim_overworld0.png",
+      "height": 16,
+      "ascent": -14,
+      "chars": [
+        "\ue310"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_dim_nether0.png",
+      "height": 16,
+      "ascent": -14,
+      "chars": [
+        "\ue311"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_dim_end0.png",
+      "height": 16,
+      "ascent": -14,
+      "chars": [
+        "\ue312"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_dim_any0.png",
+      "height": 16,
+      "ascent": -14,
+      "chars": [
+        "\ue313"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_row1.png",
+      "height": 36,
+      "ascent": -40,
+      "chars": [
+        "\ue303"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_row1_sel.png",
+      "height": 36,
+      "ascent": -40,
+      "chars": [
+        "\ue304"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_dim_overworld1.png",
+      "height": 16,
+      "ascent": -50,
+      "chars": [
+        "\ue314"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_dim_nether1.png",
+      "height": 16,
+      "ascent": -50,
+      "chars": [
+        "\ue315"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_dim_end1.png",
+      "height": 16,
+      "ascent": -50,
+      "chars": [
+        "\ue316"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_dim_any1.png",
+      "height": 16,
+      "ascent": -50,
+      "chars": [
+        "\ue317"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_row2.png",
+      "height": 36,
+      "ascent": -76,
+      "chars": [
+        "\ue305"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_row2_sel.png",
+      "height": 36,
+      "ascent": -76,
+      "chars": [
+        "\ue306"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_dim_overworld2.png",
+      "height": 16,
+      "ascent": -86,
+      "chars": [
+        "\ue318"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_dim_nether2.png",
+      "height": 16,
+      "ascent": -86,
+      "chars": [
+        "\ue319"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_dim_end2.png",
+      "height": 16,
+      "ascent": -86,
+      "chars": [
+        "\ue31a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_dim_any2.png",
+      "height": 16,
+      "ascent": -86,
+      "chars": [
+        "\ue31b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_cancel.png",
+      "height": 36,
+      "ascent": -58,
+      "chars": [
+        "\ue320"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_proceed_off.png",
+      "height": 36,
+      "ascent": -22,
+      "chars": [
+        "\ue321"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_proceed_on.png",
+      "height": 36,
+      "ascent": -22,
+      "chars": [
+        "\ue322"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_up_on.png",
+      "height": 18,
+      "ascent": -4,
+      "chars": [
+        "\ue323"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_up_off.png",
+      "height": 18,
+      "ascent": -4,
+      "chars": [
+        "\ue324"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_down_on.png",
+      "height": 18,
+      "ascent": -94,
+      "chars": [
+        "\ue325"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/book_down_off.png",
+      "height": 18,
+      "ascent": -94,
+      "chars": [
+        "\ue326"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kingsssn3:font/blue_book.png",
+      "height": 34,
+      "ascent": 33,
+      "chars": [
+        "\ue330"
+      ]
+    }
+  ]
+}
