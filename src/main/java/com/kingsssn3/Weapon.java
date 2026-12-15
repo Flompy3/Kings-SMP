@@ -65,10 +65,19 @@ public record Weapon(String id, String name, Material material, Ability ability,
             case "mob-kabob" -> "Mob Kabob Advancement";
             case "warden-death" -> "Die to a Warden while holding";
             case "warden-kill" -> "Kill a Warden";
-            case "silence-trim" -> "Wear the Silence trim";
             case "hot-tourist-destination" -> "Hot Tourist Destination Advancement";
-            default -> goal;
+            default -> goal.endsWith("-trim") ? "Wear the " + capitalize(goal.substring(0, goal.length() - 5)) + " trim" : goal;
         };
+    }
+
+    private static String capitalize(String words) {
+        StringBuilder out = new StringBuilder();
+        for (String w : words.split("[-_]")) {
+            if (w.isEmpty()) continue;
+            if (out.length() > 0) out.append(' ');
+            out.append(Character.toUpperCase(w.charAt(0))).append(w.substring(1).toLowerCase());
+        }
+        return out.toString();
     }
 
     public ItemStack createItem(KingsSSN3 plugin) {

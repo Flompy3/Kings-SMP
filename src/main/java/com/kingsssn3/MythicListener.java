@@ -275,8 +275,9 @@ public final class MythicListener implements Listener {
         for (String goal : next.goals()) {
             if (st.goals.contains(goal)) continue;
             boolean met;
-            if (goal.equals("silence-trim")) {
-                met = wearsSilenceTrim(p);
+            NamespacedKey trim = trimGoal(goal);
+            if (trim != null) {
+                met = wearsTrim(p, trim);
             } else {
                 String adv = ADVANCEMENT_GOALS.get(goal);
                 Advancement a = adv == null ? null : Bukkit.getAdvancement(NamespacedKey.minecraft(adv));
@@ -948,11 +949,22 @@ public final class MythicListener implements Listener {
         actionBar(p, "&6Blitz x" + count);
     }
 
-    private boolean wearsSilenceTrim(Player p) {
-        NamespacedKey silence = NamespacedKey.minecraft("silence");
+    public static NamespacedKey trimGoal(String goal) {
+        if (goal == null || !goal.endsWith("-trim")) return null;
+        NamespacedKey key = NamespacedKey.fromString(goal.substring(0, goal.length() - 5).replace('-', '_').toLowerCase());
+        if (key == null) return null;
+        return RegistryAccess.registryAccess().getRegistry(RegistryKey.TRIM_PATTERN).get(key) != null ? key : null;
+    }
+
+    public static boolean knownGoal(String goal) {
+        return trimGoal(goal) != null || ADVANCEMENT_GOALS.containsKey(goal)
+                || goal.equals("warden-kill") || goal.equals("warden-death");
+    }
+
+    private boolean wearsTrim(Player p, NamespacedKey pattern) {
         for (ItemStack piece : p.getInventory().getArmorContents()) {
             if (piece != null && piece.getItemMeta() instanceof ArmorMeta am && am.hasTrim()
-                    && silence.equals(RegistryAccess.registryAccess().getRegistry(RegistryKey.TRIM_PATTERN)
+                    && pattern.equals(RegistryAccess.registryAccess().getRegistry(RegistryKey.TRIM_PATTERN)
                     .getKey(am.getTrim().getPattern()))) {
                 return true;
             }

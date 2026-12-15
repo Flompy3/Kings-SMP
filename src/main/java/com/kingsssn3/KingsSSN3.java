@@ -143,6 +143,11 @@ public final class KingsSSN3 extends JavaPlugin {
                     for (String k : us.getKeys(false).stream().sorted(Comparator.comparingInt(Integer::parseInt)).toList()) {
                         ConfigurationSection u = us.getConfigurationSection(k);
                         String unlock = u.getString("unlock", "");
+                        for (String goal : u.getStringList("goals")) {
+                            if (!MythicListener.knownGoal(goal)) getLogger().warning("Weapon '" + id + "' upgrade " + k
+                                    + " has unknown goal '" + goal + "', so it can never be completed. Use an armor trim like rib-trim,"
+                                    + " or hot-tourist-destination, mob-kabob, warden-kill, warden-death.");
+                        }
                         upgrades.add(new Weapon.Upgrade(u.getInt("unique-kills", 0), u.getBoolean("overkill", false),
                                 u.getInt("fall-kill", 0), new java.util.LinkedHashSet<>(u.getStringList("goals")),
                                 new java.util.LinkedHashSet<>(u.getStringList("mob-kills").stream().map(String::toUpperCase).toList()),

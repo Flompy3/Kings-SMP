@@ -34,7 +34,7 @@ Download it on Modrinth: https://modrinth.com/plugin/kings-smp-flompy
 mvn clean package
 ```
 
-The jar ends up in `target/KingsSSN3-1.0.2.jar`.
+The jar ends up in `target/KingsSSN3-1.0.3.jar`.
 
 To build the resource pack, zip the contents of `resourcepack/` so that `pack.mcmeta` sits at the top of the zip.
 
