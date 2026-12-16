@@ -4,6 +4,7 @@ main: com.kingsssn3.KingsSSN3
 api-version: '1.21'
 description: Kings and Queens SMP mythic weapons, rituals and custom items.
 softdepend: [WorldGuard]
+author: Kai295, Flompy3
 
 commands:
   kings:
