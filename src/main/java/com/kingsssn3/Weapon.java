@@ -121,6 +121,24 @@ public record Weapon(String id, String name, Material material, Ability ability,
         return false;
     }
 
+    public Ability primary(MythicState s) {
+        if (ability != Ability.NONE) return ability;
+        Ability found = Ability.NONE;
+        for (int i = 0; i < Math.min(s.tier, upgrades.size()); i++) {
+            Ability a = upgrades.get(i).unlock();
+            if (a != null && !a.passive) found = a;
+        }
+        return found;
+    }
+
+    public boolean primaryLater() {
+        return upgrades.stream().anyMatch(u -> u.unlock() != null && !u.unlock().passive);
+    }
+
+    public boolean secondaryLater() {
+        return upgrades.stream().anyMatch(u -> SECONDARY.contains(u.unlock()));
+    }
+
     public boolean canUpgrade(KingsSSN3 plugin, MythicState s) {
         Upgrade u = nextUpgrade(s);
         if (u == null) return false;
@@ -160,8 +178,8 @@ public record Weapon(String id, String name, Material material, Ability ability,
             Ability a = upgrades.get(i).unlock();
             if (a == null) continue;
             out.add("");
-            addAbility(out, a, plugin.getConfig().getInt("abilities." + a.name().toLowerCase().replace('_', '-') + ".cost", 0),
-                    keys && SECONDARY.contains(a) ? "Shift + F" : null);
+            addAbility(out, a, ability == Ability.NONE && a == primary(s) ? powerCost : plugin.getConfig().getInt("abilities." + a.name().toLowerCase().replace('_', '-') + ".cost", 0),
+                    !keys ? null : SECONDARY.contains(a) ? "Shift + F" : a == primary(s) ? "F" : null);
         }
         if (upgrades.isEmpty()) {
             addEnchants(out, applied, unlocked(Ability.AGILITY, s));

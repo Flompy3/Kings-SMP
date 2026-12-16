@@ -366,17 +366,22 @@ public final class MythicListener implements Listener {
         return plugin.getConfig().getBoolean("weapons." + w.id() + ".vanilla-use", false);
     }
 
-    private void usePrimary(Player p, Weapon w) {
+    private void usePrimary(Player p, Weapon w, MythicState st) {
         long now = System.currentTimeMillis();
         long cd = plugin.getConfig().getLong("power.cooldown-ticks", 20) * 50;
         if (now - lastUse.getOrDefault(p.getUniqueId(), -100000L) < cd) return;
-        if (w.ability().passive) return;
+        Weapon.Ability primary = w.primary(st);
+        if (primary == Weapon.Ability.NONE) {
+            actionBar(p, w.primaryLater() ? "&7No F ability unlocked yet" : "&7This weapon has no F ability");
+            return;
+        }
+        if (primary.passive) return;
         int have = power.getOrDefault(p.getUniqueId(), 0);
         if (have < w.powerCost()) {
             actionBar(p, "&cNot enough power (" + have + "/" + w.powerCost() + ")");
             return;
         }
-        if (!activate(p, w)) return;
+        if (!activate(p, w, primary)) return;
         lastUse.put(p.getUniqueId(), now);
         power.put(p.getUniqueId(), have - w.powerCost());
         updateHud(p);
@@ -403,11 +408,11 @@ public final class MythicListener implements Listener {
             return;
         }
         if (!p.isSneaking()) {
-            usePrimary(p, w);
+            usePrimary(p, w, st);
             return;
         }
         if (secondary == null) {
-            actionBar(p, "&7No second ability unlocked yet");
+            actionBar(p, w.secondaryLater() ? "&7No Shift + F ability unlocked yet" : "&7This weapon has no Shift + F ability");
             return;
         }
 
@@ -776,10 +781,10 @@ public final class MythicListener implements Listener {
         if (w.canUpgrade(plugin, st)) actionBar(p, "&eUpgrade available - sneak + right-click");
     }
 
-    private boolean activate(Player p, Weapon w) {
+    private boolean activate(Player p, Weapon w, Weapon.Ability primary) {
         Location loc = p.getLocation();
         FileConfiguration cfg = plugin.getConfig();
-        switch (w.ability()) {
+        switch (primary) {
             case SENSOR -> {
                 double radius = cfg.getDouble("abilities.sensor.radius", 32);
                 int ticks = cfg.getInt("abilities.sensor.glow-ticks", 200);
