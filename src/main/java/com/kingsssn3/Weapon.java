@@ -40,7 +40,8 @@ public record Weapon(String id, String name, Material material, Ability ability,
         SWORD_THROW("Sword Throw", "Throws the sword, piercing the enemies, removing fire resistance", true),
         VINES("Vines", "Shoot vines that pull in your target", true),
         VENOM("Venom", "Some hits inflict a random negative effect", true),
-        SONIC_BOOM("Sonic Boom", "Releases a circular sonic boom", true);
+        SONIC_BOOM("Sonic Boom", "Releases a circular sonic boom", true),
+        NONE("None", "", true);
 
         public final String title;
         public final String description;
@@ -66,11 +67,12 @@ public record Weapon(String id, String name, Material material, Ability ability,
             case "warden-death" -> "Die to a Warden while holding";
             case "warden-kill" -> "Kill a Warden";
             case "hot-tourist-destination" -> "Hot Tourist Destination Advancement";
-            default -> goal.endsWith("-trim") ? "Wear the " + capitalize(goal.substring(0, goal.length() - 5)) + " trim" : goal;
+            default -> goal.startsWith("advancement:") ? MythicListener.advancementName(goal) + " Advancement"
+                    : goal.endsWith("-trim") ? "Wear the " + capitalize(goal.substring(0, goal.length() - 5)) + " trim" : goal;
         };
     }
 
-    private static String capitalize(String words) {
+    static String capitalize(String words) {
         StringBuilder out = new StringBuilder();
         for (String w : words.split("[-_]")) {
             if (w.isEmpty()) continue;
@@ -149,9 +151,11 @@ public record Weapon(String id, String name, Material material, Ability ability,
             out.add("");
             addAbility(out, x, 0, null);
         }
-        out.add("");
         boolean keys = plugin.getConfig().getBoolean("lore.show-keybinds", true);
-        addAbility(out, ability, powerCost, keys && !ability.passive ? "F" : null);
+        if (ability != Ability.NONE) {
+            out.add("");
+            addAbility(out, ability, powerCost, keys && !ability.passive ? "F" : null);
+        }
         for (int i = 0; i < Math.min(s.tier, upgrades.size()); i++) {
             Ability a = upgrades.get(i).unlock();
             if (a == null) continue;

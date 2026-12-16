@@ -262,10 +262,19 @@ public final class MythicListener implements Listener {
 
     @EventHandler
     public void onAdvancement(PlayerAdvancementDoneEvent e) {
-        String key = e.getAdvancement().getKey().toString();
+        NamespacedKey key = e.getAdvancement().getKey();
         ADVANCEMENT_GOALS.forEach((goal, adv) -> {
-            if (key.equals(NamespacedKey.minecraft(adv).toString())) awardGoal(e.getPlayer(), goal, "Advancement complete");
+            if (key.equals(NamespacedKey.minecraft(adv))) awardGoal(e.getPlayer(), goal, "Advancement complete");
         });
+        Weapon w = plugin.weaponOf(e.getPlayer().getInventory().getItemInMainHand());
+        if (w == null) return;
+        Set<String> custom = new HashSet<>();
+        for (Weapon.Upgrade u : w.upgrades()) {
+            for (String goal : u.goals()) {
+                if (goal.startsWith("advancement:") && key.equals(advancementKey(goal))) custom.add(goal);
+            }
+        }
+        for (String goal : custom) awardGoal(e.getPlayer(), goal, "Advancement complete");
     }
 
     private List<String> syncPlayerGoals(Player p, Weapon w, MythicState st) {
@@ -279,8 +288,8 @@ public final class MythicListener implements Listener {
             if (trim != null) {
                 met = wearsTrim(p, trim);
             } else {
-                String adv = ADVANCEMENT_GOALS.get(goal);
-                Advancement a = adv == null ? null : Bukkit.getAdvancement(NamespacedKey.minecraft(adv));
+                NamespacedKey ak = advancementKey(goal);
+                Advancement a = ak == null ? null : Bukkit.getAdvancement(ak);
                 met = a != null && p.getAdvancementProgress(a).isDone();
             }
             if (met && st.goals.add(goal)) gained.add(goal);
@@ -956,7 +965,32 @@ public final class MythicListener implements Listener {
         return RegistryAccess.registryAccess().getRegistry(RegistryKey.TRIM_PATTERN).get(key) != null ? key : null;
     }
 
+    public static NamespacedKey advancementKey(String goal) {
+        if (goal == null) return null;
+        String adv = ADVANCEMENT_GOALS.get(goal);
+        if (adv != null) return NamespacedKey.minecraft(adv);
+        if (!goal.startsWith("advancement:")) return null;
+        return NamespacedKey.fromString(goal.substring(12).trim().toLowerCase());
+    }
+
+    public static String advancementName(String goal) {
+        NamespacedKey key = advancementKey(goal);
+        if (key == null) return goal;
+        Advancement a = Bukkit.getAdvancement(key);
+        if (a != null && a.getDisplay() != null) {
+            String title = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(
+                    net.kyori.adventure.translation.GlobalTranslator.render(a.getDisplay().title(), java.util.Locale.US));
+            if (!title.isBlank() && !title.startsWith("advancements.")) return title;
+        }
+        String path = key.getKey();
+        return Weapon.capitalize(path.substring(path.lastIndexOf('/') + 1));
+    }
+
     public static boolean knownGoal(String goal) {
+        if (goal.startsWith("advancement:")) {
+            NamespacedKey key = advancementKey(goal);
+            return key != null && Bukkit.getAdvancement(key) != null;
+        }
         return trimGoal(goal) != null || ADVANCEMENT_GOALS.containsKey(goal)
                 || goal.equals("warden-kill") || goal.equals("warden-death");
     }

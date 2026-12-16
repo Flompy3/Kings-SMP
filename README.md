@@ -22,6 +22,25 @@ Download it on Modrinth: https://modrinth.com/plugin/kings-smp-flompy
 | Shockwave | Surge | Blitz, Shockwave |
 | Warden Battleaxe | Sensor | Warden Whisperer, Sonic Boom |
 
+
+## Config options
+
+Each weapon in `config.yml` can be changed. Two options that are easy to miss:
+
+- `ability: NONE` gives a weapon no main ability. Pressing F does nothing, but upgrades and passives still work.
+- Upgrade `goals` can use any advancement with `advancement:<key>`, for example:
+
+```yaml
+upgrades:
+  1:
+    unlock: LOCATOR
+    unique-kills: 3
+    goals:
+      - advancement:story/enter_the_end
+```
+
+Other goals: any armor trim as `<pattern>-trim` (like `rib-trim`), `hot-tourist-destination`, `mob-kabob`, `warden-kill`, `warden-death`.
+
 ## Requirements
 
 - Paper 26.3 (built against `paper-api 26.3.build.146-beta`, tested on Paper 26.3)

@@ -118,8 +118,8 @@ public final class KingsSSN3 extends JavaPlugin {
             ConfigurationSection w = sec.getConfigurationSection(id);
             try {
                 Material mat = Material.valueOf(w.getString("material", "NETHERITE_SWORD").toUpperCase());
-                String abilityName = w.getString("ability", "");
-                if (abilityName.isBlank()) throw new IllegalArgumentException("no ability set");
+                String abilityName = w.getString("ability", "NONE");
+                if (abilityName.isBlank()) abilityName = "NONE";
                 Weapon.Ability ability = Weapon.Ability.valueOf(abilityName.toUpperCase());
                 Map<Material, Integer> ing = new LinkedHashMap<>();
                 for (String s : w.getStringList("ingredients")) {
@@ -146,7 +146,7 @@ public final class KingsSSN3 extends JavaPlugin {
                         for (String goal : u.getStringList("goals")) {
                             if (!MythicListener.knownGoal(goal)) getLogger().warning("Weapon '" + id + "' upgrade " + k
                                     + " has unknown goal '" + goal + "', so it can never be completed. Use an armor trim like rib-trim,"
-                                    + " or hot-tourist-destination, mob-kabob, warden-kill, warden-death.");
+                                    + " an advancement like advancement:story/enter_the_end, or hot-tourist-destination, mob-kabob, warden-kill, warden-death.");
                         }
                         upgrades.add(new Weapon.Upgrade(u.getInt("unique-kills", 0), u.getBoolean("overkill", false),
                                 u.getInt("fall-kill", 0), new java.util.LinkedHashSet<>(u.getStringList("goals")),
