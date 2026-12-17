@@ -53,7 +53,7 @@ Other goals: any armor trim as `<pattern>-trim` (like `rib-trim`), `hot-tourist-
 mvn clean package
 ```
 
-The jar ends up in `target/KingsSSN3-1.0.4.jar`.
+The jar ends up in `target/KingsSSN3-1.0.5.jar`.
 
 To build the resource pack, zip the contents of `resourcepack/` so that `pack.mcmeta` sits at the top of the zip.
 

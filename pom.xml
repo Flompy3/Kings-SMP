@@ -6,7 +6,7 @@
 
     <groupId>com.kingsssn3</groupId>
     <artifactId>KingsSSN3</artifactId>
-    <version>1.0.4</version>
+    <version>1.0.5</version>
     <packaging>jar</packaging>
 
     <name>KingsSSN3</name>
@@ -39,7 +39,7 @@
     </dependencies>
 
     <build>
-        <finalName>KingsSSN3-1.0.4</finalName>
+        <finalName>KingsSSN3-1.0.5</finalName>
         <defaultGoal>clean package</defaultGoal>
         <resources>
             <resource>

@@ -50,7 +50,7 @@ public final class WardenExtras implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onDarkness(EntityPotionEffectEvent e) {
         if (!plugin.getConfig().getBoolean("abilities.darkness-immunity.enabled", true)) return;
-        if (!(e.getEntity() instanceof Player p) || e.getNewEffect() == null) return;
+        if (!(((org.bukkit.event.entity.EntityEvent) e).getEntity() instanceof Player p) || e.getNewEffect() == null) return;
         if (e.getNewEffect().getType().equals(PotionEffectType.DARKNESS) && wields(p)) e.setCancelled(true);
     }
 
