@@ -57,6 +57,12 @@ The jar ends up in `target/KingsSSN3-1.0.5.jar`.
 
 To build the resource pack, zip the contents of `resourcepack/` so that `pack.mcmeta` sits at the top of the zip.
 
+## Credits
+
+- Weapon and item models are based on the Kings SMP S3 pack by Doomwen (art by Skulls321), rebuilt with changes. All files are our own, and none are copied from other packs.
+- The GPL-3.0 license covers the plugin code, not the Doomwen-based models.
+- Fan-made, not affiliated with the Kings SMP.
+
 ## License
 
-GPL-3.0. See [LICENSE](LICENSE).
+GPL-3.0 for the plugin code. See [LICENSE](LICENSE).
